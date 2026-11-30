@@ -1,6 +1,4 @@
-
 const STORAGE_KEY = "beginner_todo_tasks";
-
 
 const taskForm = document.getElementById("task-form");
 const taskInput = document.getElementById("task-input");
@@ -123,7 +121,6 @@ function createTaskElement(task) {
   const li = document.createElement("li");
   li.className = task.completed ? "task-item completed" : "task-item";
 
-  // Left side: checkbox + task text
   const leftGroup = document.createElement("div");
   leftGroup.className = "task-left";
 
@@ -136,7 +133,7 @@ function createTaskElement(task) {
 
   const span = document.createElement("span");
   span.className = "task-text";
-  span.textContent = task.text; // textContent safely prevents HTML injection
+  span.textContent = task.text;
   span.title = "Double-click to edit";
   span.addEventListener("dblclick", () => startEditingTask(li, task));
 
@@ -208,6 +205,5 @@ filterButtons.forEach((button) => {
 });
 
 clearCompletedBtn.addEventListener("click", clearCompletedTasks);
-
 
 renderTasks();
